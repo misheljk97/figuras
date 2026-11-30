@@ -1,128 +1,72 @@
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
+import 'pages/circulo.page.dart';
+import 'pages/rectangulo.page.dart';
+import 'pages/triangulo.page.dart';
 
-class AppHome extends StatefulWidget {
-  const AppHome({super.key, required this.title});
-
-  final String title;
+class MyApp extends StatelessWidget {
+  const MyApp({super.key});
 
   @override
-  State<AppHome> createState() => _AppHomeState();
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      debugShowCheckedModeBanner: false,
+      title: 'Figuras Geométricas',
+      theme: ThemeData(
+        colorScheme: ColorScheme.fromSeed(seedColor: const Color(0xFF4C689E)),
+        useMaterial3: true,
+      ),
+      home: const FigurasHomeWidget(),
+    );
+  }
 }
 
-class _AppHomeState extends State<AppHome> {
-  final TextEditingController num1 = TextEditingController();
-  final TextEditingController num2 = TextEditingController();
-  final TextEditingController num3 = TextEditingController();
-  double resultado = 0;
+class FigurasHomeWidget extends StatefulWidget {
+  const FigurasHomeWidget({super.key});
 
   @override
-  void dispose() {
-    num1.dispose();
-    num2.dispose();
-    num3.dispose();
-    super.dispose();
-  }
+  State<FigurasHomeWidget> createState() => _FigurasHomeWidgetState();
+}
+
+class _FigurasHomeWidgetState extends State<FigurasHomeWidget> {
+  int _currentIndex = 0;
+
+  final List<Widget> _pages = const [
+    TrianguloPage(),
+    CirculoPage(),
+    RectanguloPage(),
+  ];
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        backgroundColor: Theme.of(context).colorScheme.inversePrimary,
-        title: Text(widget.title),
+        title: const Text('Figuras Geométricas'),
+        backgroundColor: const Color(0xFF87AFC7),
+        foregroundColor: Colors.black87,
       ),
-      body: SafeArea(
-        child: Padding(
-          padding: const EdgeInsets.all(16),
-          child: SingleChildScrollView(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                Row(
-                  children: const [
-                    Icon(Icons.change_history),
-                    SizedBox(width: 8),
-                    Text("Triangulo"),
-                  ],
-                ),
-                const SizedBox(height: 10),
-                TextField(
-                  controller: num1,
-                  keyboardType: const TextInputType.numberWithOptions(decimal: true),
-                  inputFormatters: [
-                    FilteringTextInputFormatter.allow(RegExp(r'^\d*\.?\d*')),
-                  ],
-                  decoration: InputDecoration(
-                    labelText: 'Base',
-                    prefixIcon: const Icon(Icons.straighten),
-                    border: OutlineInputBorder(),
-                  ),
-                ),
-                const SizedBox(height: 10),
-                TextField(
-                  controller: num2,
-                  keyboardType: const TextInputType.numberWithOptions(decimal: true),
-                  inputFormatters: [
-                    FilteringTextInputFormatter.allow(RegExp(r'^\d*\.?\d*')),
-                  ],
-                  decoration: InputDecoration(
-                    labelText: 'Altura',
-                    prefixIcon: const Icon(Icons.height),
-                    border: OutlineInputBorder(),
-                  ),
-                ),
-                const SizedBox(height: 10),
-                TextField(
-                  controller: num3,
-                  keyboardType: const TextInputType.numberWithOptions(decimal: true),
-                  inputFormatters: [
-                    FilteringTextInputFormatter.allow(RegExp(r'^\d*\.?\d*')),
-                  ],
-                  decoration: InputDecoration(
-                    labelText: 'Lado 3 (Perimetro)',
-                    prefixIcon: const Icon(Icons.architecture),
-                    border: OutlineInputBorder(),
-                  ),
-                ),
-                const SizedBox(height: 10),
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                  children: [
-                    ElevatedButton(
-                      onPressed: () {
-                        double b = double.tryParse(num1.text) ?? 0;
-                        double h = double.tryParse(num2.text) ?? 0;
-                        setState(() {
-                          resultado = (b * h) / 2;
-                        });
-                      },
-                      child: Text('Area'),
-                    ),
-                    ElevatedButton(
-                      onPressed: () {
-                        double lado1 = double.tryParse(num1.text) ?? 0;
-                        double lado2 = double.tryParse(num2.text) ?? 0;
-                        double lado3 = double.tryParse(num3.text) ?? 0;
-                        setState(() {
-                          resultado = lado1 + lado2 + lado3;
-                        });
-                      },
-                      child: Text('Perimetro'),
-                    ),
-                  ],
-                ),
-                const SizedBox(height: 10),
-                Row(
-                  children: [
-                    const Icon(Icons.calculate),
-                    const SizedBox(width: 8),
-                    Text("Resultado :$resultado"),
-                  ],
-                ),
-              ],
-            ),
+      body: _pages[_currentIndex],
+      bottomNavigationBar: BottomNavigationBar(
+        type: BottomNavigationBarType.fixed,
+        currentIndex: _currentIndex,
+        onTap: (index) {
+          setState(() {
+            _currentIndex = index;
+          });
+        },
+        items: const [
+          BottomNavigationBarItem(
+            icon: Icon(Icons.change_history),
+            label: 'Triángulo',
           ),
-        ),
+          BottomNavigationBarItem(
+            icon: Icon(Icons.circle_outlined),
+            label: 'Círculo',
+          ),
+          BottomNavigationBarItem(
+            icon: Icon(Icons.crop_16_9),
+            label: 'Rectángulo',
+          ),
+        ],
       ),
     );
   }

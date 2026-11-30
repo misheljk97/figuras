@@ -1,10 +1,6 @@
 import 'package:flutter/material.dart';
-
-import 'app.widget.dart';
+import 'app.home.dart';
 
 void main() {
-  runApp(const AppWidget());
+  runApp(const MyApp());
 }
-
-
-

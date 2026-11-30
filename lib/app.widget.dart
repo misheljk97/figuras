@@ -1,21 +1,49 @@
 import 'package:flutter/material.dart';
+import '../pages/circulo.page.dart';
+import '../pages/triangulo.page.dart';
 
-import 'app.home.dart';
+class FigurasHomeWidget extends StatefulWidget {
+  const FigurasHomeWidget({super.key});
 
-class AppWidget extends StatelessWidget {
-  const AppWidget({super.key});
+  @override
+  State<FigurasHomeWidget> createState() => _FigurasHomeWidgetState();
+}
 
-  // This widget is the root of your application.
+class _FigurasHomeWidgetState extends State<FigurasHomeWidget> {
+  int _currentIndex = 0;
+
+  final List<Widget> _pages = const [
+    TrianguloPage(),
+    CirculoPage(),
+  ];
+
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
-      title: 'Figuras Geometricas',
-      debugShowCheckedModeBanner: false,
-      theme: ThemeData(
-        
-        colorScheme: .fromSeed(seedColor: const Color.fromARGB(255, 169, 58, 183)),
+    return Scaffold(
+      appBar: AppBar(
+        title: const Text('Figuras Geométricas'),
+        backgroundColor: const Color(0xFF87AFC7),
+        foregroundColor: Colors.black87,
       ),
-      home: const AppHome(title: 'Figuras Geometricas'),
+      body: _pages[_currentIndex],
+      bottomNavigationBar: BottomNavigationBar(
+        currentIndex: _currentIndex,
+        onTap: (index) {
+          setState(() {
+            _currentIndex = index;
+          });
+        },
+        items: const [
+          BottomNavigationBarItem(
+            icon: Icon(Icons.home),
+            label: 'Suma',
+          ),
+          BottomNavigationBarItem(
+            icon: Icon(Icons.group),
+            label: 'Resta',
+          ),
+        ],
+      ),
     );
   }
 }
