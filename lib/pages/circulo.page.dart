@@ -1,6 +1,9 @@
 import 'dart:math';
 import 'package:flutter/material.dart';
 
+import '../widgets/campo.numero.dart';
+import '../widgets/compo.resultado.dart';
+
 class CirculoPage extends StatefulWidget {
   const CirculoPage({super.key});
 
@@ -95,17 +98,11 @@ class _CirculoPageState extends State<CirculoPage> {
                     style: TextStyle(color: Colors.grey.shade700),
                   ),
                   const SizedBox(height: 20),
-                  TextField(
-                    controller: _radioController,
-                    keyboardType:
-                        const TextInputType.numberWithOptions(decimal: true),
-                    decoration: InputDecoration(
-                      labelText: 'Radio (r)',
-                      prefixIcon: const Icon(Icons.radio_button_unchecked),
-                      border: OutlineInputBorder(
-                        borderRadius: BorderRadius.circular(12),
-                      ),
-                    ),
+                  CampoNumero(
+                    baseController: _radioController,
+                    titulo: 'Radio (r)',
+                    ayuda: 'Ingrese radio',
+                    icono: const Icon(Icons.radio_button_unchecked),
                   ),
                   const SizedBox(height: 20),
                   Row(
@@ -151,21 +148,7 @@ class _CirculoPageState extends State<CirculoPage> {
                     ),
                   ),
                   const SizedBox(height: 12),
-                  Container(
-                    padding: const EdgeInsets.all(14),
-                    decoration: BoxDecoration(
-                      color: Colors.grey.shade100,
-                      borderRadius: BorderRadius.circular(10),
-                      border: Border.all(color: Colors.grey.shade300),
-                    ),
-                    child: Text(
-                      _resultado,
-                      style: const TextStyle(
-                        fontSize: 16,
-                        fontWeight: FontWeight.w600,
-                      ),
-                    ),
-                  ),
+                  CampoResultado(texto: _resultado),
                 ],
               ),
             ),

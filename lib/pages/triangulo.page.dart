@@ -1,5 +1,8 @@
 import 'package:flutter/material.dart';
 
+import '../widgets/campo.numero.dart';
+import '../widgets/compo.resultado.dart';
+
 class TrianguloPage extends StatefulWidget {
   const TrianguloPage({super.key});
 
@@ -99,30 +102,18 @@ class _TrianguloPageState extends State<TrianguloPage> {
                     style: TextStyle(color: Colors.grey.shade700),
                   ),
                   const SizedBox(height: 20),
-                  TextField(
-                    controller: _baseController,
-                    keyboardType:
-                        const TextInputType.numberWithOptions(decimal: true),
-                    decoration: InputDecoration(
-                      labelText: 'Base',
-                      prefixIcon: const Icon(Icons.straighten),
-                      border: OutlineInputBorder(
-                        borderRadius: BorderRadius.circular(12),
-                      ),
-                    ),
+                  CampoNumero(
+                    baseController: _baseController,
+                    titulo: 'Base',
+                    ayuda: 'Ingrese base',
+                    icono: const Icon(Icons.straighten),
                   ),
                   const SizedBox(height: 14),
-                  TextField(
-                    controller: _alturaController,
-                    keyboardType:
-                        const TextInputType.numberWithOptions(decimal: true),
-                    decoration: InputDecoration(
-                      labelText: 'Altura',
-                      prefixIcon: const Icon(Icons.height),
-                      border: OutlineInputBorder(
-                        borderRadius: BorderRadius.circular(12),
-                      ),
-                    ),
+                  CampoNumero(
+                    baseController: _alturaController,
+                    titulo: 'Altura',
+                    ayuda: 'Ingrese altura',
+                    icono: const Icon(Icons.height),
                   ),
                   const SizedBox(height: 20),
                   Row(
@@ -168,21 +159,7 @@ class _TrianguloPageState extends State<TrianguloPage> {
                     ),
                   ),
                   const SizedBox(height: 12),
-                  Container(
-                    padding: const EdgeInsets.all(14),
-                    decoration: BoxDecoration(
-                      color: Colors.grey.shade100,
-                      borderRadius: BorderRadius.circular(10),
-                      border: Border.all(color: Colors.grey.shade300),
-                    ),
-                    child: Text(
-                      _resultado,
-                      style: const TextStyle(
-                        fontSize: 16,
-                        fontWeight: FontWeight.w600,
-                      ),
-                    ),
-                  ),
+                  CampoResultado(texto: _resultado),
                 ],
               ),
             ),
